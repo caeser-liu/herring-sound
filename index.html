@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102d36">
+<title>Herring Sound · Last post</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0a2029;color:#fffaea;font:500 16px system-ui,sans-serif}body{display:grid;place-items:center}button{font:inherit;cursor:pointer;line-height:1.1}button:focus-visible{outline:.38cqw solid #ffc04b;outline-offset:.23cqw}
+#port{position:relative;width:min(100vw,160vh);aspect-ratio:1.6;overflow:hidden;container-type:inline-size;isolation:isolate;background:#163644;touch-action:manipulation}
+@supports(height:100dvh){#port{width:min(100vw,160dvh)}}
+canvas{width:100%;height:100%;position:absolute;inset:0;display:block;cursor:crosshair}
+#top,#actions,#bottom,#pins,#message,#finish{position:absolute}
+#top,#actions,#bottom,#message,#finish{background:#0b2632ee;box-shadow:0 .4cqw 1.1cqw #07182344}
+#top{top:1.56cqw;left:1.61cqw;display:flex;align-items:center;gap:1.1cqw;padding:.88cqw 1.44cqw 1.02cqw 1.23cqw;border-radius:.55cqw;color:#fff5da}
+#top svg{width:3.47cqw;height:3.47cqw;flex:none}
+h1{font:700 2.35cqw/.98 Georgia,serif;letter-spacing:-.098cqw;margin:0}
+small{display:block;font:bold .829cqw/1.3 system-ui,sans-serif;letter-spacing:.224cqw;color:#f5c467;margin:.28cqw 0 0 .076cqw}
+#actions{display:flex;right:1.61cqw;top:1.56cqw;gap:.15cqw;padding:.33cqw;border-radius:.5cqw}
+#actions button,#bottom button,#finish button{border:0;color:inherit;border-radius:.291cqw;background:transparent;padding:.89cqw 1.04cqw;display:flex;align-items:center;gap:.527cqw;font-size:1.03cqw;font-weight:680}
+#actions svg,#bottom svg{width:1.3cqw;height:1.3cqw;stroke-width:1.9}
+#actions button[aria-pressed=true],#finish button{background:#fdf4da;color:#122d34}
+#actions button:hover,#bottom button:hover,#finish button:hover{background:#f6c565;color:#102f36}
+#bottom{left:1.61cqw;right:1.61cqw;bottom:1.48cqw;padding:.831cqw 1.06cqw .83cqw 1.37cqw;border-radius:.59cqw;display:flex;align-items:center;gap:1.35cqw;color:#fff7e2}
+#bottom .break{width:1px;height:2.8cqw;background:#62818d69}
+#bottom small{font-size:.78cqw;letter-spacing:.161cqw;color:#efc988;margin:0 0 .195cqw}
+#bottom button{padding:.717cqw .8cqw}
+#goal{flex:1;font-size:1.24cqw;letter-spacing:.008cqw;line-height:1.24;font-weight:570}
+#clock{font:bold 1.62cqw/1.1 ui-monospace,monospace;letter-spacing:-.064cqw;font-variant-numeric:tabular-nums}
+#clock.warn{color:#ffac75}
+#mail{display:flex;gap:.45cqw;align-items:center}
+#mail span{display:grid;place-items:center;width:2.39cqw;height:1.775cqw;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);border-radius:.159cqw;font:bold .99cqw/1.1 ui-monospace,monospace;color:#b6caca;background:#385460;border:1px solid #68828a}
+#mail span.yes{background:#ffd579;color:#0f2d36;border-color:#ffd579}
+#pins{pointer-events:none;inset:0}
+.pin{display:flex;align-items:center;gap:.53cqw;padding:.317cqw .874cqw .32cqw .34cqw;border:1px solid #fff9df;border-radius:3cqw;position:absolute;transform:translate(-50%,-50%);pointer-events:auto;font-size:1.083cqw;font-weight:760;color:#102d38;background:#fff9e5;box-shadow:0 .2cqw .62cqw #081d307a;white-space:nowrap;letter-spacing:.004cqw}
+.pin b{display:grid;place-items:center;width:1.69cqw;height:1.69cqw;border-radius:100%;color:#fff4d8;background:#123743;font:bold 1.1cqw/1 Georgia,serif}
+.pin.done{background:#173744;color:#f8f2d8;border:1px solid #8bdac9}.pin.done b{background:#97e6ce;color:#12323c}.pin.target,.pin:hover{color:#132e38;background:#ffcd67;border-color:#ffdd8d}.pin.target b{color:#ffcd67}
+#message{bottom:8.31cqw;left:50%;transform:translateX(-50%);font-size:1.12cqw;padding:.66cqw 1.16cqw;border-radius:.44cqw;pointer-events:none}
+#finish{left:50%;top:50%;transform:translate(-50%,-50%);width:35.4cqw;padding:2.44cqw 3.1cqw;border-radius:.79cqw;background:#0d2b37f5;text-align:center;border:.12cqw solid #ead2a265}
+#finish h2{font:700 3cqw/.99 Georgia,serif;letter-spacing:-.09cqw;margin:1.21cqw 0}#finish p{font-size:1.21cqw;line-height:1.6}#finish button{display:inline-block;margin-top:.71cqw;padding:1.07cqw 2.1cqw}
+#loading{position:absolute;top:45%;left:15%;width:70%;text-align:center;font-size:2cqw}
+#loading[hidden],[hidden],.clear #top,.clear #actions,.clear #pins,.clear #bottom,.clear #message,.clear #finish{display:none!important}
+@media(max-width:780px){#goal{font-size:1.51cqw}#bottom small{font-size:.98cqw}.pin{font-size:1.49cqw}.pin b{width:2.22cqw;height:2.22cqw;font-size:1.37cqw}#actions button,#bottom button,#finish button{font-size:1.37cqw;padding:1.01cqw}.pin{padding:.49cqw 1cqw .49cqw .49cqw}#actions svg,#bottom svg{height:1.8cqw;width:1.8cqw}#finish{width:50cqw}#finish p{font-size:1.74cqw}}
+</style>
+<main id="port" aria-label="Herring Sound harbour game">
+<canvas width="1920" height="1200" id="glass" role="img" aria-label="Four harbours around a lighthouse. Select a port or click on open sea."></canvas>
+<header id="top">
+<svg viewBox="0 0 60 60" fill="none" stroke="#ffe4a8" stroke-width="2.2"><g stroke-linecap="round"><path d="M22 44l3-23h10l3 23M22 20h16M25 19v-9h10v9M23 10l7-6 7 6M30 10v8M30 1v3"/><path d="M24 30l12-4m-13 9 13-4" stroke-width="3.7"/><path d="M5 45q6-5 12 0t12 0t12 0t13 0M5 52q6-5 12 0t12 0t12 0t13 0"/><path d="M5 22l16-6M55 22l-16-6M12 11l8 2M48 11l-8 2"/></g></svg>
+<div><h1>Herring Sound</h1><small>LAST POST &nbsp; / &nbsp; 01</small></div>
+</header>
+<nav id="actions" aria-label="Camera">
+<button id="game" aria-pressed="true" title="Pilot camera (M)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 15v-4l9-3 9 3v4m-15-5V4h12v6M12 8v9m-10 2q3-3 5 0t5 0t5 0t5 0"/></svg>Pilot</button>
+<button id="chart" aria-pressed="false" title="Top-down camera (M)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15"/></svg>Chart</button>
+</nav>
+<div id="pins"></div>
+<div id="bottom">
+ <div><small>MAIL BAGS</small><div id="mail"><span>1</span><span>2</span><span>3</span></div></div><i class="break"></i>
+ <div style="flex:1"><small id="action">EVENING RUN</small><div id="goal" aria-live="polite">Choose a stop. Collect all three bags and get home by 19:00.</div></div>
+ <i class="break"></i><div><small>LOCAL TIME</small><div id="clock">18:00</div></div><i class="break"></i>
+ <button type="button" id="pause" title="Pause (Space)">Pause</button>
+ <button type="button" id="again" title="Reset the voyage (R)" aria-label="Start over"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 3v7h7m-7 0a9 9 0 1 1 1 7" /></svg></button>
+</div>
+<div id="message" role="status" hidden></div>
+<section id="finish" role="dialog" aria-labelledby="arrival" hidden><small>HERRING SOUND POST OFFICE</small><h2 id="arrival"></h2><p id="timetable"></p><button type="button" id="replay">Run again</button></section>
+<div id="loading">Setting the harbour lights…</div>
+</main>
+<script src="water.js"></script><script src="pilot.js"></script><script src="evening.js"></script></html>
